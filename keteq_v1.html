@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>keteq.xyz - Find SME Leads Automatically</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: white;
+            color-scheme: light;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ticker Bar */
+        .ticker-bar {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 0.55rem 0;
+        }
+
+        .ticker-track {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+
+        @keyframes ticker {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 1.25rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #1a1a1a;
+        }
+
+        .btn-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-header:hover {
+            background: #000;
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero-wrapper {
+            background: linear-gradient(180deg, 
+                rgba(230, 230, 250, 0.4) 0%,
+                rgba(225, 245, 254, 0.4) 50%,
+                rgba(255, 255, 255, 1) 100%
+            );
+        }
+
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .blinking-cursor {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .blinking-cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Suggestions */
+        .suggestions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .suggestion-chip {
+            background: white;
+            border: 1px solid #e0e0e0;
+            color: #666;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .suggestion-chip:hover {
+            border-color: #1a1a1a;
+            color: #1a1a1a;
+            transform: translateY(-1px);
+        }
+
+        /* Search Card */
+        .search-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-container {
+            position: relative;
+            height: 28px;
+            cursor: text;
+            width: 100%;
+        }
+
+        /* Suggestion text and input share same space */
+        .search-placeholder {
+            font-size: 16px;
+            color: #aaa;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            text-align: left;
+            transition: opacity 0.15s;
+        }
+
+        .search-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            font-size: 16px;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            background: transparent;
+            -webkit-appearance: none;
+            appearance: none;
+            z-index: 2;
+            cursor: text;
+        }
+
+        .search-input::placeholder {
+            color: transparent;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .add-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .add-icon:hover {
+            background: #eee;
+        }
+
+        .btn-demo {
+            background: #1a1a1a;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-demo:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+
+        .btn-demo .btn-text {
+            display: none;
+        }
+
+        .btn-demo .btn-icon {
+            display: inline;
+        }
+
+        @media (max-width: 768px) {
+            .add-icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                max-width: 40px;
+            }
+
+            .btn-demo {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                max-width: 40px;
+                border-radius: 50%;
+                padding: 0;
+            }
+        }
+
+        /* Results Section */
+        .results {
+            display: none;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .results-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .export-toggle {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 50px;
+            padding: 0.25rem;
+            position: relative;
+            gap: 0.25rem;
+        }
+
+        .export-toggle-slider {
+            position: absolute;
+            top: 0.25rem;
+            height: calc(100% - 0.5rem);
+            background: #1a1a1a;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+        .export-toggle-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #888;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        .export-toggle-btn.active {
+            color: white;
+        }
+
+        .btn-export {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-export:hover {
+            background: #000;
+            transform: translateY(-1px);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .result-item {
+            background: white;
+            padding: 0.85rem 1.1rem;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .result-item:hover {
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transform: translateY(-1px);
+        }
+
+        .result-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.2rem;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: #888;
+            font-size: 0.78rem;
+            margin-bottom: 0;
+        }
+
+        .result-body {
+            flex: 1;
+        }
+
+        .result-badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .result-more {
+            justify-content: center;
+            background: #f9f9f9;
+            border: 1.5px dashed #ddd;
+            box-shadow: none;
+        }
+
+        .result-more:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-more-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f0f0f0;
+            border-top-color: #1a1a1a;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1a1a1a;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transform: translateY(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            display: block;
+        }
+
+        /* Metrics Section */
+        .metrics-section {
+            max-width: 1000px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .metric-item {
+            padding: 2rem 1rem;
+        }
+
+        .metric-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum";
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-digit {
+            display: inline-block;
+            position: relative;
+            width: 1ch;
+            text-align: center;
+        }
+
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animated-digit.animate {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .metric-item {
+                padding: 1.5rem 1rem;
+            }
+
+            .metric-number {
+                font-size: 2rem;
+            }
+
+            .metric-icon {
+                font-size: 2.5rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .metric-label {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 800px;
+            margin: 8rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            transition: color 0.2s;
+        }
+
+        .faq-question:hover {
+            color: #666;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: #999;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            padding-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            margin-top: 8rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-row-1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .footer-row-2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left-group {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-right-group {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-contact {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .footer-contact:hover {
+            color: #1a1a1a;
+        }
+
+        .footer-copyright {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-link {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-row-2 .footer-link {
+            font-size: 0.8rem;
+        }
+
+        .footer-link:hover {
+            color: #1a1a1a;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            max-width: 1000px;
+            margin: 8rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            max-width: 900px;
+            margin: 8rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 4rem;
+            background: #f5f5f5;
+            border-radius: 50px;
+            padding: 0.35rem;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0.35rem;
+            left: 0.35rem;
+            height: calc(100% - 0.7rem);
+            background: #1a1a1a;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 0;
+        }
+
+        .toggle-btn {
+            padding: 0.65rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toggle-btn.active {
+            color: white;
+        }
+
+        .toggle-btn .discount {
+            display: inline-block;
+            margin-left: 0.5rem;
+            padding: 0.15rem 0.5rem;
+            background: #10B981;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 20px;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border-color: #d0d0d0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transform: scale(1.05);
+            padding: 0.65rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .pricing-card.popular:hover {
+            border-color: #9333ea;
+            box-shadow: 0 12px 40px rgba(147, 51, 234, 0.35), 0 0 80px rgba(168, 85, 247, 0.2);
+        }
+
+        .plan-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .plan-info-card {
+            background: #fafafa;
+            border-radius: 16px;
+            padding: 1.5rem 1.5rem 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid #e5e5e5;
+        }
+
+        .pricing-card.popular .plan-info-card {
+            background: #f8f8f8;
+        }
+
+        .plan-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .plan-icon {
+            font-size: 1rem;
+        }
+
+        .plan-badge {
+            padding: 0.3rem 0.75rem;
+            background: #f5f5f5;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #666;
+            border: 1px solid #e0e0e0;
+        }
+
+        .pricing-card.popular .plan-badge {
+            background: white;
+            border-color: #d0d0d0;
+        }
+
+        .plan-price {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+            line-height: 1;
+        }
+
+        .pricing-card.custom .plan-price {
+            font-size: 1.85rem;
+        }
+
+        .plan-period {
+            color: #999;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .plan-cta {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 2rem;
+        }
+
+        .plan-cta:hover {
+            border-color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        .pricing-card.popular .plan-cta {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .pricing-card.popular .plan-cta:hover {
+            background: #000;
+        }
+
+        .plan-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            color: #666;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .feature-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            background: white;
+        }
+
+        .feature-icon::after {
+            content: '✓';
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: #1a1a1a;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            display: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+
+        .card-icon {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        /* Card 1: Finds Leads */
+        .illustration-finds {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .business-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .business-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            background: #f8f8f8;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            animation: slideInLeft 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .pin-icon {
+            width: 32px;
+            height: 32px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .business-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .business-line {
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            animation: expandWidth 1s ease-in-out infinite alternate;
+        }
+
+        .business-line.long {
+            width: 80%;
+        }
+
+        .business-line.short {
+            width: 50%;
+        }
+
+        @keyframes expandWidth {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+
+        .search-icon {
+            position: absolute;
+            bottom: -10px;
+            right: 10px;
+            font-size: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Card 2: Enriches Data */
+        .illustration-enriches {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .data-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .linkedin-icon {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #0077b5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .data-points {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .data-point {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        /* Card 3: Builds Websites */
+        .illustration-builds {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .website-preview {
+            width: 140px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(5px); }
+            to { transform: translateY(-5px); }
+        }
+
+        .preview-header {
+            background: #f5f5f5;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.3rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .preview-dot {
+            width: 6px;
+            height: 6px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+
+        .preview-content {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .preview-bar {
+            height: 8px;
+            border-radius: 4px;
+            animation: fillBar 2s ease-in-out infinite;
+        }
+
+        .preview-bar.green {
+            background: #10B981;
+            width: 80%;
+        }
+
+        .preview-bar.blue {
+            background: #3B82F6;
+            width: 50%;
+        }
+
+        .preview-bar.light {
+            background: #e0e0e0;
+            width: 90%;
+        }
+
+        @keyframes fillBar {
+            0%, 100% { opacity: 0.7; transform: scaleX(0.95); }
+            50% { opacity: 1; transform: scaleX(1); }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkleFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateY(-10px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.85rem;
+            }
+
+            .search-card {
+                flex-direction: column;
+            }
+
+            .btn-demo {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .results-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+
+            /* Mobile optimization for result cards */
+            .result-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+                gap: 0.75rem;
+            }
+
+            .result-name {
+                font-size: 0.95rem;
+            }
+
+            .result-meta {
+                flex-direction: column;
+                gap: 0.4rem;
+                font-size: 0.8rem;
+            }
+
+            .result-badges {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.7rem;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .footer-row-1 {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .footer-row-2 {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .footer-left-group {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .footer-right-group {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .feature-card {
+                padding: 1.25rem;
+                overflow: hidden;
+            }
+
+            .card-icon {
+                height: 120px;
+                overflow: hidden;
+            }
+
+            .business-list {
+                gap: 0.4rem;
+            }
+
+            .business-item {
+                padding: 0.4rem 0.6rem;
+                gap: 0.4rem;
+            }
+
+            .pin-icon {
+                width: 24px;
+                height: 24px;
+                font-size: 0.75rem;
+                flex-shrink: 0;
+            }
+
+            .search-icon {
+                font-size: 1.2rem;
+                bottom: -5px;
+                right: 5px;
+            }
+
+            .card-title {
+                font-size: 1rem;
+            }
+
+            .card-description {
+                font-size: 0.8rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .plan-info-card {
+                padding: 1.5rem;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+
+            .plan-cta {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .feature-item {
+                font-size: 0.85rem;
+            }
+
+            .suggestions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .suggestion-chip {
+                text-align: center;
+                padding: 1rem 0.75rem;
+                font-size: 0.8rem;
+                line-height: 1.3;
+                white-space: normal;
+                height: auto;
+                min-height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Welcome Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .popup-close:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        .popup-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .popup-text {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-features {
+            background: #f9f9f9;
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .popup-feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .popup-feature-icon {
+            font-size: 1.2rem;
+        }
+
+        .popup-button {
+            width: 100%;
+            background: #1a1a1a;
+            color: white;
+            padding: 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .popup-button:hover {
+            background: #000;
+            transform: translateY(-1px);
+        }
+
+        .popup-email-input {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .popup-email-input:focus {
+            border-color: #1a1a1a;
+        }
+
+        .popup-email-input::placeholder {
+            color: #999;
+        }
+
+        .popup-disclaimer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .popup-content {
+                padding: 2rem;
+            }
+            
+            .popup-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <script>
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+        window.onbeforeunload = function() {
+            window.scrollTo(0, 0);
+        };
+    </script>
+</head>
+<body>
+    <!-- Welcome Popup -->
+    <div class="popup-overlay active" id="welcomePopup">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closeWelcomePopup()">&times;</button>
+            
+            <div class="popup-badge">🎉 FREE BETA</div>
+            
+            <h2 class="popup-title">Welcome to keteq.xyz!</h2>
+            
+            <p class="popup-text">
+                Your go-to platform for discovering SME leads in Sarawak. We're currently in beta with limited coverage, but growing fast!
+            </p>
+            
+            <div class="popup-features">
+                <div class="popup-feature-item">
+                    <span class="popup-feature-icon">🗺️</span>
+                    <span><strong>33 cities</strong> in Sarawak covered</span>
+                </div>
+                <div class="popup-feature-item">
+                    <span class="popup-feature-icon">🏢</span>
+                    <span><strong>200,000+</strong> SME businesses indexed</span>
+                </div>
+                <div class="popup-feature-item">
+                    <span class="popup-feature-icon">🚀</span>
+                    <span><strong>Real-time</strong> data from Google Maps</span>
+                </div>
+                <div class="popup-feature-item">
+                    <span class="popup-feature-icon">🆓</span>
+                    <span><strong>100% free</strong> during beta period</span>
+                </div>
+                <div class="popup-feature-item">
+                    <span class="popup-feature-icon">🇲🇾</span>
+                    <span><strong>Malaysia-wide</strong> coverage available soon</span>
+                </div>
+            </div>
+            
+            <button class="popup-button" onclick="closeWelcomePopup()">Start Exploring →</button>
+            
+            <p class="popup-disclaimer">Discover SME leads across Sarawak — free during beta! 🚀</p>
+        </div>
+    </div>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span>🚀 BETA ACCESS — Sarawak SME data now live &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 🔍 Search across 33 cities in Sarawak &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📦 More regions coming soon &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 🚀 BETA ACCESS — Sarawak SME data now live &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 🔍 Search across 33 cities in Sarawak &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📦 More regions coming soon &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;</span>
+        </div>
+    </div>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">keteq.xyz</div>
+            <nav class="nav">
+                <a href="https://docs.google.com/document/d/1db6KVWlCD5mU6Ohpfa-zhNhIVJreHcEKjKWTd0UAmXQ/edit?usp=sharing" target="_blank" class="nav-link">About</a>
+                <a href="javascript:void(0)" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})" class="nav-link">Features</a>
+                <a href="javascript:void(0)" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})" class="nav-link">Pricing</a>
+                <button class="btn-header" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Get Started</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-wrapper">
+            <section class="hero">
+            <h1 class="hero-title">
+                Find Your Next SME Client<br>
+                <span id="typingText"></span><span class="blinking-cursor">_</span>
+            </h1>
+            <p class="hero-subtitle">Dominate B2B. Find all your business leads in one-click.</p>
+
+            <div class="suggestions">
+                <button class="suggestion-chip" onclick="fillSuggestion('Find 200 restaurants in Kuching')">🍽️ 200 restaurants in Kuching</button>
+                <button class="suggestion-chip" onclick="fillSuggestion('Get 500 salons in Miri')">💇 500 salons in Miri</button>
+                <button class="suggestion-chip" onclick="fillSuggestion('List 100 clinics in Sibu')">🏥 100 clinics in Sibu</button>
+                <button class="suggestion-chip" onclick="fillSuggestion('Find 50 law firms in Bintulu')">⚖️ 50 law firms in Bintulu</button>
+            </div>
+
+            <div class="search-card">
+                <div class="input-container" onclick="document.getElementById('searchInput').focus()">
+                    <div class="search-placeholder" id="searchPlaceholder"></div>
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput"
+                        placeholder=""
+                    />
+                </div>
+                <div class="search-input-wrapper">
+                    <div class="add-icon">+</div>
+                    <div style="flex:1"></div>
+                    <button class="btn-demo" onclick="search()">
+                        <span class="btn-icon">↑</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="color: #666;">Searching businesses...</p>
+            </div>
+        </section>
+        </div>
+
+        <div class="results" id="results">
+            <div class="results-header">
+                <h2 class="results-title"><span id="resultsCount">0</span> leads found</h2>
+                <div class="results-actions">
+                    <div class="export-toggle">
+                        <div class="export-toggle-slider" id="exportSlider"></div>
+                        <button class="export-toggle-btn active" id="csvBtn" onclick="setExportFormat('csv')">CSV</button>
+                        <button class="export-toggle-btn" id="excelBtn" onclick="setExportFormat('excel')">Excel</button>
+                    </div>
+                    <button class="btn-export" onclick="exportData()">↓ Export</button>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="stats"></div>
+            <div class="results-grid" id="resultsGrid"></div>
+        </div>
+    </main>
+
+    <div style="max-width: 1200px; margin: 6rem auto 0; padding: 0 2rem;">
+        <div style="height: 1px; background: #e0e0e0;"></div>
+    </div>
+
+    <section class="how-it-works" id="features">
+        <div class="section-header">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to find your next clients</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="feature-card">
+                <div class="card-icon">
+                    <div class="illustration-finds">
+                        <div class="business-list">
+                            <div class="business-item" style="animation-delay: 0s;">
+                                <div class="pin-icon">📍</div>
+                                <div class="business-info">
+                                    <div class="business-line long"></div>
+                                    <div class="business-line short"></div>
+                                </div>
+                            </div>
+                            <div class="business-item" style="animation-delay: 0.2s;">
+                                <div class="pin-icon">📍</div>
+                                <div class="business-info">
+                                    <div class="business-line long"></div>
+                                    <div class="business-line short"></div>
+                                </div>
+                            </div>
+                            <div class="business-item" style="animation-delay: 0.4s;">
+                                <div class="pin-icon">📍</div>
+                                <div class="business-info">
+                                    <div class="business-line long"></div>
+                                    <div class="business-line short"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="search-icon">🔍</div>
+                    </div>
+                </div>
+                <h3 class="card-title">Finds Leads</h3>
+                <p class="card-description">Discovers businesses from Google Maps across Sarawak with no websites.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">
+                    <div class="illustration-enriches">
+                        <div class="data-circle">
+                            <div class="linkedin-icon">in</div>
+                        </div>
+                        <div class="data-points">
+                            <div class="data-point" style="top: 20%; left: 10%; animation-delay: 0s;">📧</div>
+                            <div class="data-point" style="top: 60%; left: 15%; animation-delay: 0.3s;">📞</div>
+                            <div class="data-point" style="top: 30%; right: 15%; animation-delay: 0.6s;">🌐</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="card-title">Enriches Data</h3>
+                <p class="card-description">Finds emails, phone numbers, and social profiles for each business.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">
+                    <div class="illustration-builds">
+                        <div class="website-preview">
+                            <div class="preview-header">
+                                <div class="preview-dot"></div>
+                                <div class="preview-dot"></div>
+                                <div class="preview-dot"></div>
+                            </div>
+                            <div class="preview-content">
+                                <div class="preview-bar green"></div>
+                                <div class="preview-bar light"></div>
+                                <div class="preview-bar light"></div>
+                                <div class="preview-bar blue"></div>
+                            </div>
+                        </div>
+                        <div class="sparkles">
+                            <div class="sparkle" style="top: 10%; left: 20%; animation-delay: 0s;">📈</div>
+                            <div class="sparkle" style="top: 70%; right: 25%; animation-delay: 0.5s;">📊</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="card-title">Scale Your Outreach</h3>
+                <p class="card-description">Export unlimited leads, integrate with your CRM, and grow your client base.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="metrics-section">
+        <div class="section-header">
+            <h2 class="section-title">Supercharge Your Leads</h2>
+            <p class="section-subtitle">Real-time data from our constantly growing database</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <div class="metric-icon">📊</div>
+                <div class="metric-number" id="smeCounter">
+                    <span id="smePrefix">200,10</span><span id="smeLastDigit" class="animated-digit">0</span></div>
+                <div class="metric-label">SMEs Indexed</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-icon">🏢</div>
+                <div class="metric-number">50+</div>
+                <div class="metric-label">Industry Categories</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-icon">🇲🇾</div>
+                <div class="metric-number">Nationwide</div>
+                <div class="metric-label">Malaysia Coverage</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+        <div class="section-header">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">Choose the plan that fits your business. Scale as you grow.</p>
+        </div>
+
+        <div class="pricing-toggle">
+            <div class="toggle-slider" id="toggleSlider"></div>
+            <button class="toggle-btn active" data-plan="monthly">Monthly</button>
+            <button class="toggle-btn" data-plan="yearly">Yearly <span class="discount">-20%</span></button>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Starter Plan -->
+            <div class="pricing-card">
+                <div class="plan-info-card">
+                    <div class="plan-header">
+                        <div class="plan-name">
+                            <span class="plan-icon">🚀</span>
+                            <span>Starter</span>
+                        </div>
+                    </div>
+                    <div class="plan-price" id="starterPrice">MYR 59</div>
+                    <div class="plan-period">/ month</div>
+                    <button class="plan-cta" id="starterCta" onclick="window.open(currentPlan === 'monthly' ? 'https://buy.stripe.com/3cI00k2dZ9X14te36E7N604' : 'https://buy.stripe.com/14A4gA9Gr7OT1h20Yw7N603', '_blank')">Get Started</button>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>1,000 leads / month</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Bulk search</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Email outreach</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pro Plan (Popular) -->
+            <div class="pricing-card popular">
+                <div class="plan-info-card">
+                    <div class="plan-header">
+                        <div class="plan-name">
+                            <span class="plan-icon">⚡</span>
+                            <span>Pro</span>
+                        </div>
+                        <div class="plan-badge">Popular</div>
+                    </div>
+                    <div class="plan-price" id="proPrice">MYR 149</div>
+                    <div class="plan-period">/ month</div>
+                    <button class="plan-cta" id="proCta" onclick="window.open(currentPlan === 'monthly' ? 'https://buy.stripe.com/28E9AU4m7fhle3OgXu7N601' : 'https://buy.stripe.com/aFafZi7yj3yD5xibDa7N602', '_blank')">Get Started</button>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>10,000 leads / month</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>CSV export</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Bulk search</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Email outreach</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span><strong>Email enrichment</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span><strong>Language filters</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span><strong>No-website leads</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Plan -->
+            <div class="pricing-card custom">
+                <div class="plan-info-card">
+                    <div class="plan-header">
+                        <div class="plan-name">
+                            <span class="plan-icon">🪩</span>
+                            <span>VIP</span>
+                        </div>
+                    </div>
+                    <div class="plan-price">Custom</div>
+                    <div class="plan-period">&nbsp;</div>
+                    <button class="plan-cta" onclick="window.location.href='mailto:vip@keteq.xyz'">Contact Sales</button>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Unlimited leads</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Everything in Pro</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Volume discounts</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"></div>
+                        <span>Dedicated support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="max-width: 1200px; margin: 6rem auto 0; padding: 0 2rem;">
+        <div style="height: 1px; background: #e0e0e0;"></div>
+    </div>
+
+    <section class="faq-section">
+        <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know about Keteq</p>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Who is this for?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Anyone doing B2B outreach in Sarawak. Web designers finding businesses without websites to pitch to. Marketing agencies building prospect lists. Legal firms identifying companies to offer their services. Insurance agents, accountants, IT consultants, freelancers — if you sell a service to businesses, keteq.xyz finds you the leads.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How fresh is the data?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    All leads are pulled in real-time directly from Google Maps every time you search. There is no stale database — what you see is live, up-to-date business data at the moment of your query.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How many leads can I get per search?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Each search can return up to 200 unique leads depending on the city and business type. Pro users can run multiple searches across different categories to build larger lists quickly.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I export leads to Excel or CSV?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes. Every search result can be exported with one click in either CSV or Excel format, including business name, address, phone number, and website status. Ready to plug into any CRM or outreach tool.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What types of businesses can I find?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Any type of SME listed on Google Maps — restaurants, salons, clinics, law firms, hardware stores, pharmacies, and more. If it exists in Sarawak and has a Google Maps listing, keteq.xyz can find it.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is automated WhatsApp cold outreach in the works?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Mass WhatsApp blasting is restricted by WhatsApp's own policies — so fully automated cold outreach isn't possible yet. But we're working on a compliant solution... stay tuned 👀
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-row-1">
+                <div class="footer-logo">keteq.xyz</div>
+                <div class="footer-nav">
+                    <a href="https://docs.google.com/document/d/1db6KVWlCD5mU6Ohpfa-zhNhIVJreHcEKjKWTd0UAmXQ/edit?usp=sharing" target="_blank" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Features</a>
+                    <a href="#" class="footer-link">Pricing</a>
+                    <a href="#" class="footer-link">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-row-2">
+                <div class="footer-left-group">
+                    <div class="footer-copyright">© 2026 keteq.xyz. All rights reserved.</div>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                    </div>
+                </div>
+                <div class="footer-right-group">
+                    <a href="/cdn-cgi/l/email-protection#6b030e0707042b000e1f0e1a45131211" class="footer-contact"><span class="__cf_email__" data-cfemail="751d1019191a351e100110045b0d0c0f">[email&#160;protected]</span></a>
+                    <a href="https://x.com/aaronagai" class="footer-contact" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle; margin-right:4px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@aaronagai
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        let currentResults = [];
+
+        // Welcome Popup Functions
+        function closeWelcomePopup() {
+            const popup = document.getElementById('welcomePopup');
+            popup.classList.remove('active');
+            localStorage.setItem('welcomePopupSeen', 'true');
+        }
+
+        function fillSuggestion(text) {
+            document.getElementById('searchInput').value = text;
+            document.getElementById('searchInput').focus();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        async function search() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (!query) {
+                showToast('⚠️ Please enter what you\'re looking for');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('results').classList.remove('active');
+
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentResults = data.results;
+                    displayResults(currentResults);
+                    showToast(`✅ Found ${data.count} leads`);
+                } else {
+                    showToast('❌ Error: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                showToast('❌ Could not connect to server');
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayResults(results) {
+            const resultsDiv = document.getElementById('results');
+            const resultsCount = document.getElementById('resultsCount');
+            const resultsGrid = document.getElementById('resultsGrid');
+            const statsDiv = document.getElementById('stats');
+            
+            resultsDiv.classList.add('active');
+            resultsCount.textContent = results.length;
+            initExportToggle();
+            
+            statsDiv.innerHTML = '';
+            
+            const displayResults = results.slice(0, 3);
+            const remaining = results.length - 3;
+
+            resultsGrid.innerHTML = displayResults.map(result => `
+                <div class="result-item">
+                    <div class="result-body">
+                        <div class="result-name">${result.name}</div>
+                        <div class="result-meta">
+                            <span>📍 ${result.city}</span>
+                            <span>📞 ${result.phone}</span>
+                            ${result.email ? `<span>✉️ ${result.email}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="result-badges">
+                        ${!result.has_website ? '<span class="badge badge-success">No Website</span>' : ''}
+                        <span class="badge badge-info">${result.type}</span>
+                    </div>
+                </div>
+            `).join('') + (remaining > 0 ? `
+                <div class="result-item result-more">
+                    <div class="result-more-text">And ${remaining} more leads found — export to see all</div>
+                </div>
+            ` : '');
+            
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Export format toggle
+        let exportFormat = 'csv';
+
+        function setExportFormat(format) {
+            exportFormat = format;
+            const csvBtn = document.getElementById('csvBtn');
+            const excelBtn = document.getElementById('excelBtn');
+            const slider = document.getElementById('exportSlider');
+            if (!csvBtn || !excelBtn || !slider) return;
+            const activeBtn = format === 'csv' ? csvBtn : excelBtn;
+            csvBtn.classList.toggle('active', format === 'csv');
+            excelBtn.classList.toggle('active', format === 'excel');
+            
+            // Calculate slider width and position to fit within the button
+            const sliderWidth = activeBtn.offsetWidth - 6; // 6px smaller for padding
+            const sliderLeft = activeBtn.offsetLeft + 3; // 3px offset from left
+            
+            slider.style.width = sliderWidth + 'px';
+            slider.style.left = sliderLeft + 'px';
+        }
+
+        function initExportToggle() {
+            setTimeout(() => setExportFormat('csv'), 50);
+        }
+
+        function exportData() {
+            if (exportFormat === 'csv') {
+                downloadCSV();
+            } else {
+                downloadExcel();
+            }
+        }
+
+        function downloadExcel() {
+            if (!currentResults.length) return showToast('⚠️ No results to export');
+            const headers = ['Business Name', 'City', 'Address', 'Phone', 'Type'];
+            const rows = currentResults.map(r => [r.name, r.city, r.address, r.phone, r.type]);
+
+            // Build Excel-compatible XML
+            let xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Leads"><Table>`;
+            [headers, ...rows].forEach(row => {
+                xml += '<Row>' + row.map(cell => `<Cell><Data ss:Type="String">${String(cell ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</Data></Cell>`).join('') + '</Row>';
+            });
+            xml += '</Table></Worksheet></Workbook>';
+
+            const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `leads_${new Date().toISOString().split('T')[0]}.xls`;
+            a.click();
+            showToast('✅ Excel exported!');
+        }
+
+        // Initialise slider position
+        history.scrollRestoration = 'manual';
+
+        // Clear any URL hash so refresh always starts at top
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname);
+        }
+
+        // Consolidated DOMContentLoaded - All initialization code
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing...');
+            
+            // Scroll to top on page load
+            window.scrollTo(0, 0);
+            
+            // Initialize export format
+            setTimeout(() => setExportFormat('csv'), 100);
+            
+            // Welcome Popup - Show on first visit
+            const hasSeenPopup = localStorage.getItem('welcomePopupSeen');
+            const popup = document.getElementById('welcomePopup');
+            
+            if (!hasSeenPopup) {
+                // Show popup after a short delay
+                setTimeout(() => {
+                    popup.classList.add('active');
+                }, 500);
+            } else {
+                // Remove active class if already seen
+                popup.classList.remove('active');
+            }
+            
+            // Search input event listeners
+            const searchInput = document.getElementById('searchInput');
+            const searchPlaceholder = document.getElementById('searchPlaceholder');
+            
+            console.log('searchInput:', searchInput);
+            console.log('searchPlaceholder:', searchPlaceholder);
+            
+            if (searchInput) {
+                // Enter key listener
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') search();
+                });
+
+                // Hide placeholder when typing
+                searchInput.addEventListener('input', () => {
+                    if (searchInput.value.length > 0) {
+                        searchPlaceholder.style.opacity = '0';
+                    } else {
+                        searchPlaceholder.style.opacity = '1';
+                    }
+                });
+
+                searchInput.addEventListener('focus', () => {
+                    if (searchInput.value.length > 0) {
+                        searchPlaceholder.style.opacity = '0';
+                    }
+                });
+
+                searchInput.addEventListener('blur', () => {
+                    if (searchInput.value.length === 0) {
+                        searchPlaceholder.style.opacity = '1';
+                    }
+                });
+            }
+            
+            // Hero title typing animation - "Automatically"
+            const typingText = document.getElementById('typingText');
+            console.log('typingText element:', typingText);
+            
+            if (typingText) {
+                const heroWord = 'Automatically';
+                let heroCharIndex = 0;
+                
+                function typeHeroWord() {
+                    if (heroCharIndex < heroWord.length) {
+                        typingText.textContent += heroWord.charAt(heroCharIndex);
+                        console.log('Typing:', typingText.textContent);
+                        heroCharIndex++;
+                        setTimeout(typeHeroWord, 100);
+                    }
+                }
+                
+                // Start typing after a short delay
+                setTimeout(typeHeroWord, 500);
+            } else {
+                console.error('typingText element not found!');
+            }
+            
+            // Search placeholder typing animation
+            if (searchPlaceholder) {
+                const texts = [
+                    'Find 200 restaurants in Kuching',
+                    'Get 500 salons in Miri',
+                    'List 100 clinics in Sibu',
+                    'Find 300 hardware stores in Bintulu',
+                    'Get 150 law firms across Sarawak',
+                    'Find 400 cafes in Kota Samarahan',
+                    'List 200 barbershops in Sri Aman',
+                ];
+                
+                let textIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                
+                function type() {
+                    const current = texts[textIndex];
+                    
+                    if (!isDeleting) {
+                        searchPlaceholder.textContent = current.substring(0, charIndex + 1);
+                        charIndex++;
+                        
+                        if (charIndex === current.length) {
+                            isDeleting = true;
+                            setTimeout(type, 2000);
+                            return;
+                        }
+                    } else {
+                        searchPlaceholder.textContent = current.substring(0, charIndex - 1);
+                        charIndex--;
+                        
+                        if (charIndex === 0) {
+                            isDeleting = false;
+                            textIndex = (textIndex + 1) % texts.length;
+                            setTimeout(type, 500);
+                            return;
+                        }
+                    }
+                    
+                    setTimeout(type, isDeleting ? 40 : 80);
+                }
+                
+                // Start typing animation
+                console.log('Starting search placeholder animation...');
+                type();
+            } else {
+                console.error('searchPlaceholder element not found!');
+            }
+        });
+
+        async function exportToSheets() {
+            if (currentResults.length === 0) {
+                showToast('⚠️ No results to export');
+                return;
+            }
+            showToast('📊 Export feature');
+        }
+
+        function downloadCSV() {
+            if (currentResults.length === 0) {
+                showToast('⚠️ No results');
+                return;
+            }
+            
+            const headers = ['Name', 'City', 'Phone', 'Type', 'Address'];
+            const csv = [
+                headers.join(','),
+                ...currentResults.map(r => [
+                    `"${r.name}"`, r.city, r.phone, r.type, `"${r.address}"`
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `leads_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            
+            showToast('✅ Downloaded');
+        }
+
+        async function generateWebsites() {
+            showToast('🎨 Website generation');
+        }
+
+        // Pricing toggle functionality - wrapped in DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+            const toggleSlider = document.getElementById('toggleSlider');
+            
+            if (!toggleButtons.length || !toggleSlider) return;
+            
+            // Price data
+            const prices = {
+                monthly: { starter: 59, pro: 149 },
+                yearly: { starter: 47, pro: 119 }
+            };
+            
+            let currentPlan = 'monthly'; // Track current plan
+            
+            // Set initial slider position and width
+            function updateSlider(activeBtn) {
+                if (!activeBtn) return;
+                const sliderLeft = activeBtn.offsetLeft;
+                const sliderWidth = activeBtn.offsetWidth - 8; // 8px shorter on right
+                
+                toggleSlider.style.width = sliderWidth + 'px';
+                toggleSlider.style.transform = `translateX(${sliderLeft}px)`;
+            }
+            
+            // Update prices based on selected plan
+            function updatePrices(plan) {
+                animatePrice('starterPrice', prices[currentPlan].starter, prices[plan].starter);
+                animatePrice('proPrice', prices[currentPlan].pro, prices[plan].pro);
+                currentPlan = plan; // Update current plan
+            }
+            
+            // Animate price counting
+            function animatePrice(elementId, startValue, endValue) {
+                const element = document.getElementById(elementId);
+                if (!element) return;
+                const duration = 500; // milliseconds
+                const steps = Math.abs(endValue - startValue);
+                const stepDuration = duration / steps;
+                const increment = startValue < endValue ? 1 : -1;
+                
+                let currentValue = startValue;
+                
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    element.textContent = 'MYR ' + currentValue;
+                    
+                    if (currentValue === endValue) {
+                        clearInterval(timer);
+                    }
+                }, stepDuration);
+            }
+            
+            // Initialize slider position
+            const activeButton = document.querySelector('.toggle-btn.active');
+            updateSlider(activeButton);
+            
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    toggleButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    updateSlider(btn);
+                    
+                    // Update prices based on selected plan
+                    const selectedPlan = btn.getAttribute('data-plan');
+                    updatePrices(selectedPlan);
+                });
+            });
+        });
+
+        // SME Counter animation - slow increment from 200,100 to 200,199
+        let smeCount = 200100;
+        const smeTarget = 200199;
+        const smeLastDigit = document.getElementById('smeLastDigit');
+        const smePrefix = document.getElementById('smePrefix');
+
+        function incrementSMECounter() {
+            if (smeCount < smeTarget) {
+                smeCount++;
+
+                const lastDigit = smeCount % 10;
+                const tensDigit = Math.floor((smeCount % 100) / 10);
+
+                // Prefix is always "200,1" + tens digit
+                smePrefix.textContent = '200,1' + tensDigit;
+
+                // Animate only the last digit
+                smeLastDigit.classList.add('animate');
+                smeLastDigit.textContent = lastDigit;
+
+                setTimeout(() => {
+                    smeLastDigit.classList.remove('animate');
+                }, 300);
+
+                setTimeout(incrementSMECounter, 1000);
+            }
+        }
+
+        // Start counter after 2 seconds
+        setTimeout(incrementSMECounter, 2000);
+
+        // FAQ toggle function
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle the clicked one
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
